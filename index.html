@@ -469,6 +469,18 @@ body.splash-open{overflow:hidden;}
 .skill-box.reveal.is-visible:hover{transform:translateY(-7px);}
 .contact-link.reveal.is-visible:hover{transform:translateY(-4px);}
 
+/* ===== MOBILE / SMALL DEVICES ONLY ===== */
+@media (max-width:991px) {
+  /* hero order: text, photo, buttons, social icons */
+  .hero .row { --bs-gutter-x:0; --bs-gutter-y:0; justify-content:center; text-align:center; }
+  .hero .row > .col-lg-8 { display:contents; }
+  .hero .col-lg-8 > p, .hero .col-lg-8 > h1 { width:100%; margin-left:auto; margin-right:auto; }
+  .hero .row > .col-lg-4 { order:1; margin:8px 0 36px; }
+  .hero .col-lg-8 > .btn { order:2; }
+  .hero .social-row { order:3; width:100%; justify-content:center; }
+  .cv-mobile .btn { height:42px; padding:0 .95rem; font-size:1.25rem; }
+}
+
 @media (prefers-reduced-motion:reduce) {
   .splash { display:none; }
   *,*::before,*::after {
@@ -512,6 +524,17 @@ body.splash-open{overflow:hidden;}
     <div class="container">
         <a class="navbar-brand fw-bold" href="#home">Urooj<span>.</span></a>
 
+        <!-- CV button, small devices only -->
+        <div class="dropdown cv-mobile d-lg-none ms-auto me-2">
+            <button class="btn btn-custom" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="My CV">
+                <i class="bi bi-file-earmark-person"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><a class="dropdown-item" href="#" data-cv target="_blank" rel="noopener"><i class="bi bi-eye me-2"></i>View CV</a></li>
+                <li><a class="dropdown-item" href="#" data-cv download="Urooj_Rizwan_CV.pdf"><i class="bi bi-download me-2"></i>Download CV</a></li>
+            </ul>
+        </div>
+
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbar"
@@ -528,7 +551,7 @@ body.splash-open{overflow:hidden;}
                 <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                 <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
                 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                <li class="nav-item dropdown cv-menu">
+                <li class="nav-item dropdown cv-menu d-none d-lg-block">
                     <button class="btn btn-custom btn-cv dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-file-earmark-person"></i> My CV
                     </button>
